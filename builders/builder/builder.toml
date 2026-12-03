@@ -32,7 +32,7 @@ id = 'paketo-buildpacks/ubi-nodejs-extension'
 version = '1.6.51'
 
 [build]
-image = 'docker.io/paketobuildpacks/ubi-10-build-base:0.0.116'
+image = 'docker.io/paketobuildpacks/ubi-10-build-base:0.0.117'
 
 [run]
 [[run.images]]
