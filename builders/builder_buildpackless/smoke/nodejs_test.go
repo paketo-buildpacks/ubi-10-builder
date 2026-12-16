@@ -9,6 +9,7 @@ import (
 	"github.com/sclevine/spec"
 
 	. "github.com/onsi/gomega"
+	. "github.com/paketo-buildpacks/occam/matchers"
 )
 
 func testNodejs(t *testing.T, context spec.G, it spec.S) {
@@ -46,7 +47,7 @@ func testNodejs(t *testing.T, context spec.G, it spec.S) {
 			Expect(os.RemoveAll(source)).To(Succeed())
 		})
 
-		it("completes the second build", func() {
+		it("completes the second build and uses the default Node.js version", func() {
 			var err error
 			source, err = occam.Source(filepath.Join("testdata", "nodejs", "npm"))
 			Expect(err).NotTo(HaveOccurred())
@@ -68,6 +69,8 @@ func testNodejs(t *testing.T, context spec.G, it spec.S) {
 			secondImage, secondLogs, err := build.Execute(name, source)
 			Expect(err).NotTo(HaveOccurred(), secondLogs.String)
 			imageIDs = append(imageIDs, secondImage.ID)
+
+			Expect(secondLogs).To(ContainLines(ContainSubstring("Selected Node Engine Major version 26")))
 		})
 	})
 }

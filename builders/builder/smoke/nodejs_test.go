@@ -50,7 +50,7 @@ func testNodejs(t *testing.T, context spec.G, it spec.S) {
 			Expect(os.RemoveAll(source)).To(Succeed())
 		})
 
-		it("builds successfully", func() {
+		it("builds successfully and uses the default Node.js version", func() {
 			var err error
 			source, err = occam.Source(filepath.Join("testdata", "nodejs", "npm"))
 			Expect(err).NotTo(HaveOccurred())
@@ -78,7 +78,7 @@ func testNodejs(t *testing.T, context spec.G, it spec.S) {
 			Expect(secondLogs).To(ContainLines(ContainSubstring("Paketo Buildpack for Node Engine")))
 			Expect(secondLogs).To(ContainLines(ContainSubstring("Paketo Buildpack for NPM Install")))
 			Expect(secondLogs).To(ContainLines(ContainSubstring("Paketo Buildpack for NPM Start")))
-			Expect(secondLogs).To(ContainLines(MatchRegexp(`Selected Node Engine Major version \d+`)))
+			Expect(secondLogs).To(ContainLines(ContainSubstring("Selected Node Engine Major version 26")))
 			Expect(secondLogs).To(ContainLines(ContainSubstring("[extender (build)]   Node no longer requested by plan")))
 		})
 	})
