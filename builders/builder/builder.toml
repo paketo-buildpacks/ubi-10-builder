@@ -23,13 +23,13 @@ version = '5.15.10'
 
 [[extensions]]
 id = 'paketo-buildpacks/ubi-nodejs-extension'
-uri = 'docker://docker.io/paketobuildpacks/ubi-nodejs-extension:1.7.2'
-version = '1.7.2'
+uri = 'docker://docker.io/paketobuildpacks/ubi-nodejs-extension:1.7.3'
+version = '1.7.3'
 
 [[order-extensions]]
 [[order-extensions.group]]
 id = 'paketo-buildpacks/ubi-nodejs-extension'
-version = '1.7.2'
+version = '1.7.3'
 
 [build]
 image = 'docker.io/paketobuildpacks/ubi-10-build-base:0.0.129'
